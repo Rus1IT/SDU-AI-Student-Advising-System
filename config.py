@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parent
 # override=False ensures explicit shell overrides (e.g. LLM_PROVIDER=mock in tests) always win.
 load_dotenv(ROOT / ".env", override=False)
 
-DATA_DIR = Path(_env_str("DATA_DIR", str(ROOT))).resolve()
+DATA_DIR = Path((os.getenv("DATA_DIR") or "").strip() or str(ROOT)).resolve()
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 DB_PATH = DATA_DIR / "sandbox.db"
-EXPORT_DIR = DATA_DIR / "evidence_exports"
+EXPORT_DIR = DATA_DIR / "evidence_exports"  
 
 VALID_PROVIDERS = frozenset({"mock", "openai", "gemini", "groq"})
 _PLACEHOLDER_PREFIXES = ("your_", "replace_", "paste_", "changeme", "<")
