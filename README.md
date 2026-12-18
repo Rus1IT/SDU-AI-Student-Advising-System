@@ -28,3 +28,4 @@ This is a runnable **INF 414 / Team 02P-T02** course-defense demonstrator, not a
 `/role`, `/my_record`, `/record <student_id>`, `/accounts`, `/check_kb`, `/check_advisor_group`, `/maintenance on|off [reason]`, `/tamper_sim on|off`, `/compare_lang`, `/audit`.
 
 All database operations use SQLite parameter binding. The only fields in synthetic student records are `student_id`, `programme`, `year`, and `enrolled_courses`.
+# SDU-AI-Student-Advising-System
